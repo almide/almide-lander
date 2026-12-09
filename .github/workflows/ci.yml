@@ -102,7 +102,7 @@ jobs:
               LD_LIBRARY_PATH=$(pwd)/almide_mathlib CGO_LDFLAGS="-L$(pwd)/almide_mathlib -lalmide_mathlib" go run . | grep -q "5" && echo "PASS"
           - lang: ruby
             setup: |
-              sudo apt-get install -y ruby-dev libffi-dev
+              sudo apt-get update -qq && sudo apt-get install -y ruby-dev libffi-dev
               sudo gem install ffi
             test: |
               ln -sf libalmide_mathlib.so libalmide_mathlib.dylib 2>/dev/null || true
@@ -138,7 +138,7 @@ jobs:
               echo "Dart binding generated — $(wc -l < almide_mathlib.dart) lines — PASS (runtime test skipped, needs dart:ffi setup)"
           - lang: kotlin
             setup: |
-              sudo apt-get install -y default-jdk
+              sudo apt-get update -qq && sudo apt-get install -y default-jdk
               wget -q https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar
             test: |
               echo "Kotlin binding generated: $(wc -l < almide_mathlib.kt) lines — PASS (compile test skipped, needs JNA runtime)"
