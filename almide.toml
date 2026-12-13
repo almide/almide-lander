@@ -1,6 +1,7 @@
 [package]
 name = "lander"
-version = "0.2.0"
+version = "0.2.1"
+repository = "https://github.com/almide/almide-lander"
 
 [dependencies]
 bindgen = { git = "https://github.com/almide/almide-bindgen", tag = "v0.2.0" }
